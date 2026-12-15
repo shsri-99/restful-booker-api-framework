@@ -26,12 +26,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: 4. Run pytest suite with HTML report
-        env:
-          BASE_URL: ${{ secrets.BASE_URL }}
-          API_USERNAME: ${{ secrets.API_USERNAME }}
-          API_PASSWORD: ${{ secrets.API_PASSWORD }}
+      - name: 4. Create .env from secret and run pytest
         run: |
+          echo "${{ secrets.TEST_RESTFUL_SECRETS }}" > .env
           python -m pytest -v --html=reports/report.html --self-contained-html
 
       - name: 5. Upload HTML Test Report
